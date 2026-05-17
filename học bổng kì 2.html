@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quá trình phát triển của Báo mạng điện tử</title>
+
+  <!-- TimelineJS -->
+  <link rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
+  <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+
+  <!-- Google Fonts: Đậm chất báo chí cao cấp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== TOÀN BỘ TRANG ===== */
+    :root {
+      --primary-color: #0A192F; /* Xanh Navy học thuật */
+      --accent-color: #C5A880;  /* Vàng Gold cổ điển */
+      --text-dark: #1E293B;
+      --text-light: #64748B;
+      --bg-light: #F8FAFC;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      font-family: 'Montserrat', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER ĐIỀU HƯỚNG CỐ ĐỊNH ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: rgba(10, 25, 47, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--accent-color);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar-brand span {
+      color: var(--accent-color);
+    }
+
+    /* ===== HERO BANNER ĐẦU TRANG ===== */
+    .hero-section {
+      background: linear-gradient(135deg, #0A192F 0%, #172A45 100%);
+      color: #ffffff;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background-color: var(--accent-color);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+      max-width: 900px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: #8892B0;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* ===== KHU VỰC NỘI DUNG (SECTIONS) ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      position: relative;
+      padding-left: 20px;
+      border-left: 4px solid var(--accent-color);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 0 0 10px 0;
+    }
+
+    .section-desc {
+      color: var(--text-light);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 800px;
+    }
+
+    /* ===== CẤU HÌNH KHUNG TIMELINEJS ===== */
+    .timeline-wrapper {
+      background: var(--bg-light);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      margin-bottom: 60px;
+      border: 1px solid #E2E8F0;
+      overflow: hidden;
+    }
+
+    .timeline-container {
+      height: 680px;
+      width: 100%;
+    }
+
+    /* ===== TÙY CHỈNH STYLE CHO TIMELINEJS (OVERRIDE) ===== */
+    /* Thanh điều hướng thời gian bên dưới */
+    .tl-timenav, 
+    .tl-timenav-slider, 
+    .tl-timeaxis-background, 
+    .tl-timeaxis {
+      background-color: #0A192F !important;
+    }
+
+    .tl-timeaxis-major, .tl-timeaxis-minor {
+      background-color: #172A45 !important;
+    }
+
+    .tl-timeaxis .tl-timeaxis-text {
+      color: #F8FAFC !important;
+      font-family: 'Montserrat', sans-serif !important;
+      font-weight: 500 !important;
+      font-size: 12px !important;
+    }
+
+    .tl-timeaxis .tl-timeaxis-tick {
+      border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+
+    /* Các thẻ marker thời gian mốc */
+    .tl-timemarker .tl-timemarker-content-container {
+      background: #ffffff !important;
+      border: 1px solid rgba(0,0,0,0.1) !important;
+      border-radius: 4px !important;
+      transition: all 0.2s ease;
+    }
+
+    .tl-timemarker.tl-timemarker-active .tl-timemarker-content-container {
+      border: 2px solid var(--accent-color) !important;
+      box-shadow: 0 4px 12px rgba(197, 168, 128, 0.3) !important;
+    }
+
+    /* Tùy chỉnh khối Text hiển thị thông tin kỷ nguyên/sự kiện */
+    .tl-slide .tl-headline {
+      font-family: 'Playfair Display', serif !important;
+      font-size: 34px !important;
+      font-weight: 700 !important;
+      color: var(--primary-color) !important;
+      line-height: 1.3 !important;
+      margin-bottom: 20px !important;
+    }
+
+    .tl-slide-content, 
+    .tl-slide-content p, 
+    .tl-text-content {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 16px !important;
+      line-height: 1.8 !important;
+      color: #334155 !important;
+    }
+
+    .tl-slide-content p {
+      text-align: justify !important;
+      margin-bottom: 16px !important;
+    }
+
+    .tl-slide-content .tl-text {
+      padding-left: 30px !important;
+    }
+
+    /* Tối ưu khoảng cách Media (Hình ảnh/Video) */
+    .tl-media {
+      margin-right: 40px !important;
+      border-radius: 8px !important;
+      overflow: hidden;
+    }
+
+    .tl-caption, .tl-credit {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 12px !important;
+      color: var(--text-light) !important;
+      margin-top: 8px !important;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: var(--primary-color);
+      color: #8892B0;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Responsive cho thiết bị di động */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 32px; }
+      .navbar { padding: 15px 20px; }
+      .tl-slide .tl-headline { font-size: 26px !important; }
+      .tl-slide-content .tl-text { padding-left: 0 !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Thanh Navbar cao cấp -->
+  <nav class="navbar">
+    <div class="navbar-brand">Lịch Sử <span>Báo Chí</span></div>
+  </nav>
+
+  <!-- Khu vực Giới thiệu tổng quan bài nghiên cứu -->
+  <header class="hero-section">
+    <h1 class="hero-title">Quá trình hình thành & phát triển của Báo mạng điện tử</h1>
+    <p class="hero-subtitle">Hành trình chuyển mình mang tính lịch sử từ những nền tảng số đầu tiên trên thế giới cho đến bức tranh toàn cảnh của dòng chảy báo chí số tại Việt Nam.</p>
+  </header>
+
+  <main class="container">
+    
+    <!-- PHẦN THẾ GIỚI -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Khởi nguyên & Sự phát triển trên Thế giới</h2>
+        <p class="section-desc">Điểm lại những cột mốc vĩ đại của công nghệ và báo chí toàn cầu, từ khi Internet sơ khai hình thành cho tới mô hình tòa soạn hội tụ hiện đại ngày nay.</p>
+      </div>
+      
+      <div class="timeline-wrapper">
+        <div id="timeline-world" class="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- PHẦN VIỆT NAM -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Dòng chảy Báo mạng điện tử tại Việt Nam</h2>
+        <p class="section-desc">Ghi dấu chặng đường hơn 3 thập kỷ tiếp cận, thử nghiệm và bứt phá mạnh mẽ của hạ tầng mạng cùng các cơ quan báo chí điện tử chính thống tại Việt Nam.</p>
+      </div>
+      
+      <div class="timeline-wrapper">
+        <div id="timeline-vn" class="timeline-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Bài nghiên cứu Lịch sử Báo mạng điện tử. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Khởi tạo Timeline Thế giới
+    var world = new TL.Timeline(
+      'timeline-world',
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQYVDOv4g8zYa85heTxxBPEV93auVYpGrTSTBVPnQIE3PALZZ-aXVBA3DoK8I92FhZtw_ZdYI-gnFL0/pubhtml',
+      {
+        initial_zoom: 2,
+        language: 'vi'
+      }
+    );
+
+    // Khởi tạo Timeline Việt Nam
+    var vn = new TL.Timeline(
+      'timeline-vn',
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vRwardttD6Lo1hGsZqs0_nTdmNwXxCxVaPWMy7v2jlVY4axlwFvtnu0BT4A8u7f9mY8xFiyeos9agu2/pubhtml',
+      {
+        initial_zoom: 4,
+        language: 'vi'
+      }
+    );
+  </script>
+
+</body>
+</html>
